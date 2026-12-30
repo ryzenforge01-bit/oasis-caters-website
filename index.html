@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: solid brand nav, a light ivory hero with one cut-out dish, then calm sections; real event footage sits in portrait frames and opening panels. Single light theme by choice. */
+/* Layout idea: solid brand nav, a light ivory hero with one cut-out dish, then calm sections; real event footage sits in portrait frames and a moving carousel. Single light theme by choice. */
 :root{--ivory:#fbf6ea;--leaf:#12341f;--moss:#1d4a2c;--gold:#a87a22;--gilt:#e3bb5f;--ink:#17201a;--mute:#566358;--line:rgba(18,52,31,.15);--nav:68px;
 --display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -180,33 +180,28 @@ section.block{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:var(--nav)}
 </section>
 
 <style>
-.evhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}.evhead p{max-width:34ch;margin:0;color:var(--mute)}
-.panels{display:flex;gap:10px;height:clamp(420px,42vw,560px)}
-.panel{all:unset;box-sizing:border-box;position:relative;flex:1 1 0;min-width:0;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--leaf);transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
-.panel img{position:absolute;top:0;left:50%;height:100%;width:max(100%,480px);max-width:none;object-fit:cover;object-position:50% 80%;transform:translateX(-50%);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-@media (min-width:861px){.panel:nth-child(5):not(.on) img{transform:translateX(-31%)}}
-.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,18,0) 62%,rgba(10,30,18,.72));opacity:0;transition:opacity .5s}
-.panel span{position:absolute;z-index:1;left:24px;bottom:20px;color:var(--ivory);font:520 28px/1.1 var(--display);letter-spacing:-.015em;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .4s}
-.panel.on{flex-grow:4.6}.panel.on::after,.panel.on span{opacity:1}.panel.on span{transform:none;transition-delay:.25s}
-.panel:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media (max-width:860px){.evhead{grid-template-columns:minmax(0,1fr);gap:14px}.panels{height:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-24px;padding:4px 24px;scroll-padding-left:24px}
- .panel,.panel.on{flex:0 0 76%;aspect-ratio:3/4;scroll-snap-align:start}.panel img{width:100%}.panel::after,.panel span{opacity:1;transform:none}.panel span{left:18px;bottom:16px;font-size:24px}}
+.evhead{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.evctl{display:flex;gap:8px}.evctl button{all:unset;box-sizing:border-box;cursor:pointer;height:46px;min-width:46px;padding:0 14px;border:1px solid var(--line);border-radius:999px;display:grid;place-items:center;font:500 14px var(--body);color:var(--leaf);background:#fff;transition:background .25s,color .25s}
+.evctl button:hover{background:var(--leaf);color:var(--ivory)}.evctl button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.carousel{display:flex;gap:16px;overflow-x:auto;padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}.carousel::-webkit-scrollbar{display:none}
+.carousel:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.carousel figure{flex:0 0 clamp(230px,calc((100vw - 96px)/4.6),360px);margin:0}
+.carousel img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:var(--leaf)}
+.carousel figcaption{margin-top:12px;font:480 20px/1.2 var(--display);color:var(--leaf);letter-spacing:-.01em}
 </style>
 <section class="block" id="events">
-  <div class="wrap">
-    <div class="evhead">
-      <div><span class="eyebrow mono">Straight from our events</span><h2 class="h2">Real counters. <em>Real celebrations.</em></h2></div>
-      <p>Every frame here is from an event we catered.</p>
-    </div>
-    <div class="panels" id="panels" role="group" aria-label="Photos from our events">
-      <button type="button" class="panel on" aria-pressed="true"><img src="media/event1.jpg" width="1080" height="1440" loading="lazy" alt="Welcome drinks on a floral stand"><span>Welcome drinks</span></button>
-      <button type="button" class="panel" aria-pressed="false"><img src="media/event2.jpg" width="1080" height="1440" loading="lazy" alt="Oasis Caters staff at the tea counter"><span>The tea counter</span></button>
-      <button type="button" class="panel" aria-pressed="false"><img src="media/event3.jpg" width="1080" height="1440" loading="lazy" alt="Gold centrepiece over a fruit and salad counter"><span>Fruit and salad</span></button>
-      <button type="button" class="panel" aria-pressed="false"><img src="media/event4.jpg" width="1080" height="1440" loading="lazy" alt="Brass serveware along a buffet"><span>Brass buffet</span></button>
-      <button type="button" class="panel" aria-pressed="false"><img src="media/event5.jpg" width="1080" height="1440" loading="lazy" alt="A wedding couple on stage"><span>The celebration</span></button>
-      <button type="button" class="panel" aria-pressed="false"><img src="media/event6.jpg" width="1080" height="1440" loading="lazy" alt="Team serving guests along the buffet line"><span>The serving line</span></button>
-      <button type="button" class="panel" aria-pressed="false"><img src="media/event7.jpg" width="1080" height="1440" loading="lazy" alt="Guests being served from brass vessels"><span>Served hot</span></button>
-    </div>
+  <div class="wrap evhead">
+    <div><span class="eyebrow mono">Straight from our events</span><h2 class="h2">Real counters. <em>Real celebrations.</em></h2></div>
+    <div class="evctl"><button type="button" id="evprev" aria-label="Previous photos">&larr;</button><button type="button" id="evplay">Pause</button><button type="button" id="evnext" aria-label="Next photos">&rarr;</button></div>
+  </div>
+  <div class="carousel" id="carousel" tabindex="0" role="group" aria-label="Photos from our events">
+    <figure><img src="media/event1.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Welcome drinks on a floral stand"><figcaption>Welcome drinks</figcaption></figure>
+    <figure><img src="media/event2.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Oasis Caters staff at the tea counter"><figcaption>The tea counter</figcaption></figure>
+    <figure><img src="media/event3.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Gold centrepiece over a fruit and salad counter"><figcaption>Fruit and salad</figcaption></figure>
+    <figure><img src="media/event4.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Brass serveware along a buffet"><figcaption>Brass buffet</figcaption></figure>
+    <figure><img src="media/event5.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="A wedding couple on stage"><figcaption>The celebration</figcaption></figure>
+    <figure><img src="media/event6.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Team serving guests along the buffet line"><figcaption>The serving line</figcaption></figure>
+    <figure><img src="media/event7.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Guests being served from brass vessels"><figcaption>Served hot</figcaption></figure>
   </div>
 </section>
 
@@ -386,9 +381,21 @@ $$('[data-split]').forEach(h=>{h.setAttribute('aria-label',h.textContent.trim())
 const plate=$('#dishset .plate'),leafI=$('#dishset .leaf'),spiceI=$('#dishset .spice');
 function hero(){if(reduce)return;const y=Math.min(scrollY,1100);plate.style.transform='rotate('+(y*.03)+'deg)';leafI.style.transform='translateY('+(-y*.06)+'px) rotate('+(-y*.012)+'deg)';spiceI.style.transform='translateY('+(y*.07)+'px)'}
 
-/* event panels: hover, tap or tab opens one */
-const panels=$$('#panels .panel');function openPanel(k){panels.forEach(p=>{const o=p===k;p.classList.toggle('on',o);p.setAttribute('aria-pressed',o)})}
-panels.forEach(p=>{p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openPanel(p)});p.addEventListener('focus',()=>openPanel(p));p.addEventListener('click',()=>openPanel(p))});
+/* event carousel: drifts on its own, loops without a jump, pauses on hover, touch or the button */
+const car=$('#carousel'),first=[...car.children],evplay=$('#evplay');let playing=!reduce,hold=false,cpos=0,lastT=0,resume=0;
+for(let k=0;k<2;k++)first.forEach(el=>{const c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';car.append(c)});
+const setW=()=>car.children[first.length].offsetLeft-car.children[0].offsetLeft;
+function drift(now){const dt=Math.min(now-lastT,50);lastT=now;const w=setW();
+  if(playing&&!hold&&now>resume){if(Math.abs(car.scrollLeft-cpos)>2)cpos=car.scrollLeft;cpos+=dt*.045;if(cpos>=w)cpos-=w;car.scrollLeft=cpos}
+  else{cpos=car.scrollLeft}
+  requestAnimationFrame(drift)}
+requestAnimationFrame(drift);
+function step(d){const w=setW(),one=w/first.length;resume=performance.now()+1400;if(d<0&&car.scrollLeft<one)car.scrollLeft+=w;else if(d>0&&car.scrollLeft>w)car.scrollLeft-=w;car.scrollBy({left:d*one,behavior:reduce?'auto':'smooth'})}
+$('#evprev').addEventListener('click',()=>step(-1));$('#evnext').addEventListener('click',()=>step(1));
+if(!playing)evplay.textContent='Play';evplay.addEventListener('click',()=>{playing=!playing;evplay.textContent=playing?'Pause':'Play'});
+car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});car.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold=false});
+car.addEventListener('touchstart',()=>{hold=true},{passive:true});['touchend','touchcancel'].forEach(n=>car.addEventListener(n,()=>{hold=false;resume=performance.now()+1800},{passive:true}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{hero();tick=false})}},{passive:true});addEventListener('resize',()=>{hero()});hero();
 
