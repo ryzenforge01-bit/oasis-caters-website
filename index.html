@@ -121,7 +121,7 @@ section.block{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:var(--nav)}
       <p>Oasis Caters is a trusted catering partner from Idukki, known for great food, reliable service and well-curated celebration experiences.</p>
       <div class="facts">
         <div><b>2005</b><span>Serving since</span></div>
-        <div><b>Idukki</b><span>Kattappana and Adimali</span></div>
+        <div><b>Kerala</b><span>Uzhavoor and Adimali</span></div>
         <div><b>Two styles</b><span>Traditional and contemporary cuisines</span></div>
         <div><b>Any size</b><span>Intimate gatherings to grand celebrations</span></div>
       </div>
@@ -129,7 +129,7 @@ section.block{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:var(--nav)}
     <div class="duo" id="duo">
       <figure><video src="media/reel-wedding.mp4" poster="media/poster-wedding.jpg" muted loop playsinline preload="metadata" aria-label="Footage from a wedding catered by Oasis Caters"></video><figcaption class="mono">Wedding</figcaption></figure>
       <figure><video src="media/reel-reception.mp4" poster="media/poster-reception.jpg" muted loop playsinline preload="metadata" aria-label="Footage from a reception catered by Oasis Caters"></video><figcaption class="mono">Reception</figcaption></figure>
-      <button type="button" class="toggle mono" id="duobtn">Pause videos</button>
+      <button type="button" class="toggle mono">Pause videos</button>
     </div>
   </div>
 </section>
@@ -202,6 +202,30 @@ section.block{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:var(--nav)}
     <figure><img src="media/event5.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="A wedding couple on stage"><figcaption>The celebration</figcaption></figure>
     <figure><img src="media/event6.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Team serving guests along the buffet line"><figcaption>The serving line</figcaption></figure>
     <figure><img src="media/event7.jpg" width="1080" height="1440" loading="lazy" draggable="false" alt="Guests being served from brass vessels"><figcaption>Served hot</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.film{background:#fff;border-block:1px solid var(--line)}
+.filmgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);align-items:center}
+.film .duo{max-width:680px}.film .duo figure+figure{margin-top:0}
+.film p{max-width:42ch;font-size:19px;margin:24px 0 0;color:#2d3a31}
+.film .chips{margin-top:26px}.film .chips li{background:var(--ivory);border-color:var(--line);color:var(--leaf)}
+@media (max-width:900px){.filmgrid{grid-template-columns:minmax(0,1fr);gap:28px}.film .ftxt{order:-1}}
+</style>
+<section class="block film" id="film">
+  <div class="wrap filmgrid">
+    <div class="duo" id="duo2">
+      <figure><video src="media/reel-evening.mp4" poster="media/poster-evening.jpg" muted loop playsinline preload="none" aria-label="Footage from a wedding reception catered by Oasis Caters"></video><figcaption class="mono">Reception</figcaption></figure>
+      <figure><video src="media/reel-garden.mp4" poster="media/poster-garden.jpg" muted loop playsinline preload="none" aria-label="Footage from an outdoor evening celebration catered by Oasis Caters"></video><figcaption class="mono">Celebration</figcaption></figure>
+      <button type="button" class="toggle mono">Pause videos</button>
+    </div>
+    <div class="ftxt">
+      <span class="eyebrow mono">On film</span>
+      <h2 class="h2">See an event <em>come together.</em></h2>
+      <p>From the first welcome drink to the last dance, filmed at celebrations we catered.</p>
+      <ul class="chips"><li>Welcome drinks bar</li><li>Live counters</li><li>Dessert table</li><li>Brass buffet line</li></ul>
+    </div>
   </div>
 </section>
 
@@ -325,7 +349,7 @@ form>.btn{justify-self:start}#result{grid-column:1/-1;border:1px solid var(--lin
         <div><dt>Call or WhatsApp</dt><dd><a href="tel:+917558871078">+91 755 887 1078</a><br><a href="tel:+919447065407">+91 94470 65407</a></dd></div>
         <div><dt>Email</dt><dd class="sm"><a href="mailto:abinmullappallil@gmail.com">abinmullappallil@gmail.com</a></dd></div>
         <div><dt>Office</dt><dd class="sm">Valiyaparambil Building, near Bus Stand,<br>Adimali, Idukki, Kerala 685561</dd></div>
-        <div><dt>Serving from</dt><dd class="sm">Kattappana and Adimali</dd></div>
+        <div><dt>Serving from</dt><dd class="sm">Uzhavoor and Adimali</dd></div>
       </dl>
     </div>
     <form id="form" novalidate>
@@ -399,10 +423,11 @@ car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();s
 
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{hero();tick=false})}},{passive:true});addEventListener('resize',()=>{hero()});hero();
 
-/* the two event videos play while visible */
-const vids=$$('#duo video'),duobtn=$('#duobtn');let paused=reduce;if(reduce)duobtn.textContent='Play videos';
-duobtn.addEventListener('click',()=>{paused=!paused;vids.forEach(v=>paused?v.pause():v.play().catch(()=>{}));duobtn.textContent=paused?'Play videos':'Pause videos'});
-if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{vids.forEach(v=>{if(e.isIntersecting&&!paused)v.play().catch(()=>{});else v.pause()})}),{threshold:.2}).observe($('#duo'));
+/* event videos play while visible */
+$$('.duo').forEach(box=>{const vids=[...box.querySelectorAll('video')],btn=box.querySelector('.toggle');let paused=reduce,seen=false;
+  const sync=()=>vids.forEach(v=>{if(seen&&!paused)v.play().catch(()=>{});else v.pause()}),label=()=>{btn.textContent=paused?'Play videos':'Pause videos'};label();
+  btn.addEventListener('click',()=>{paused=!paused;seen=true;label();sync()});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;sync()},{threshold:.2}).observe(box)});
 
 /* menus, content from the Oasis brand deck */
 const packs=[
